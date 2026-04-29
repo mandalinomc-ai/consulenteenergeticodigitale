@@ -5,7 +5,8 @@ export const SITE_TAGLINE =
 
 /** Dominio canonico — imposta `NEXT_PUBLIC_SITE_URL` su Vercel (es. https://tuodominio.it). */
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.consulenteenergeticodigitale.it";
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  "https://consulenteenergeticodigitale.vercel.app";
 
 /** Numero WhatsApp in formato E.164 senza + (es. 393xxxxxxxx). */
 export function getWhatsAppDigits(): string {
