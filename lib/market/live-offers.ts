@@ -1,4 +1,4 @@
-﻿import { PUN_RIFERIMENTO_EUR_KWH, PSV_RIFERIMENTO_EUR_SMC } from "@/lib/constants/market";
+import { PUN_RIFERIMENTO_EUR_KWH, PSV_RIFERIMENTO_EUR_SMC } from "@/lib/constants/market";
 
 type RawOffer = {
   provider: string;

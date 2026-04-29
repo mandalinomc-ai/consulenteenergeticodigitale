@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -91,18 +91,27 @@ export function LiveOffersComparison({ analysis }: { analysis: AnalyzeResult }) 
       <CardContent className="space-y-4">
         <div className="grid gap-2 text-sm text-slate-300 sm:grid-cols-3">
           <p>
-            PUN attuale: <span className="font-semibold text-emerald-300">{analysis.pun_riferimento_eur_kwh}</span> EUR/kWh
+            PUN attuale:{" "}
+            <span className="font-semibold text-emerald-300">{analysis.pun_riferimento_eur_kwh}</span>{" "}
+            EUR/kWh
           </p>
           <p>
-            PSV attuale: <span className="font-semibold text-emerald-300">{analysis.psv_riferimento_eur_smc}</span> EUR/Smc
+            PSV attuale:{" "}
+            <span className="font-semibold text-emerald-300">{analysis.psv_riferimento_eur_smc}</span>{" "}
+            EUR/Smc
           </p>
           <p>
-            Prezzo bolletta rilevato: <span className="font-semibold text-amber-300">{analysis.prezzo_materia_prima_kwh ?? analysis.prezzo_materia_prima_smc ?? "-"}</span>
+            Prezzo bolletta rilevato:{" "}
+            <span className="font-semibold text-amber-300">
+              {analysis.prezzo_materia_prima_kwh ?? analysis.prezzo_materia_prima_smc ?? "-"}
+            </span>
           </p>
         </div>
 
         {error ? (
-          <p className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-300">{error}</p>
+          <p className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-300">
+            {error}
+          </p>
         ) : null}
 
         <Table>
@@ -124,14 +133,22 @@ export function LiveOffersComparison({ analysis }: { analysis: AnalyzeResult }) 
                 <TableCell>{fmtUnit(o.mpVarKwh, "EUR/kWh")}</TableCell>
                 <TableCell>{fmtUnit(o.mpFixedYear, "EUR/anno")}</TableCell>
                 <TableCell>{fmtEuro(o.estimatedAnnualCost ?? o.totalAnnual)}</TableCell>
-                <TableCell className={typeof o.estimatedSavingVsCurrent === "number" && o.estimatedSavingVsCurrent > 0 ? "text-emerald-300" : "text-slate-300"}>
+                <TableCell
+                  className={
+                    typeof o.estimatedSavingVsCurrent === "number" && o.estimatedSavingVsCurrent > 0
+                      ? "text-emerald-300"
+                      : "text-slate-300"
+                  }
+                >
                   {fmtEuro(o.estimatedSavingVsCurrent)}
                 </TableCell>
               </TableRow>
             ))}
             {!loading && (data?.offers?.length ?? 0) === 0 ? (
               <TableRow>
-                <TableCell colSpan={6} className="text-center text-slate-500">Nessuna offerta disponibile al momento.</TableCell>
+                <TableCell colSpan={6} className="text-center text-slate-500">
+                  Nessuna offerta disponibile al momento.
+                </TableCell>
               </TableRow>
             ) : null}
           </TableBody>
@@ -139,7 +156,14 @@ export function LiveOffersComparison({ analysis }: { analysis: AnalyzeResult }) 
 
         {data ? (
           <p className="text-xs text-slate-500">
-            Fonte: <a href={data.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">{data.sourceLabel}</a>. Snapshot: {new Date(data.nowIso).toLocaleString("it-IT")}. {data.fallbackUsed ? "Parsing live non disponibile: usato fallback dati di riferimento." : "Dati live estratti in tempo reale dalla sorgente."}
+            Fonte:{" "}
+            <a href={data.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">
+              {data.sourceLabel}
+            </a>
+            . Snapshot: {new Date(data.nowIso).toLocaleString("it-IT")}.{" "}
+            {data.fallbackUsed
+              ? "Parsing live non disponibile: usato fallback dati di riferimento."
+              : "Dati live estratti in tempo reale dalla sorgente."}
           </p>
         ) : null}
       </CardContent>

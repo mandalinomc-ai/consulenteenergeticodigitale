@@ -74,8 +74,8 @@ export async function insertLead(input: {
         psvEstratto: input.psv_estratto,
         urlBolletta: input.url_bolletta,
       });
-    } catch {
-      // best-effort in demo mode
+    } catch (e) {
+      console.error("Lead notification email failed (demo mode):", e);
     }
     return { id };
   }
@@ -109,8 +109,8 @@ export async function insertLead(input: {
       psvEstratto: input.psv_estratto,
       urlBolletta: input.url_bolletta,
     });
-  } catch {
-    // email notification should not block lead capture
+  } catch (e) {
+    console.error("Lead notification email failed:", e);
   }
   return { id: data.id as string };
 }
