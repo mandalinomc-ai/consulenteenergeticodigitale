@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Bot, MessageCircle, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -19,16 +19,6 @@ export function EnergyChatBot() {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [lastWa, setLastWa] = useState<string | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
-
-  const pushBotWelcome = useCallback(() => {
-    const r = getBotReply("default");
-    setLastWa(r.waPrefill);
-    setMsgs([{ role: "bot", text: r.text }]);
-  }, []);
-
-  useEffect(() => {
-    if (open && msgs.length === 0) pushBotWelcome();
-  }, [open, msgs.length, pushBotWelcome]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -55,7 +45,19 @@ export function EnergyChatBot() {
           "fixed bottom-5 right-5 z-50 h-14 w-14 rounded-full shadow-lg",
           "bg-emerald-600 text-white hover:bg-emerald-500",
         )}
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => {
+          if (open) {
+            setOpen(false);
+            return;
+          }
+          setOpen(true);
+          setMsgs((m) => {
+            if (m.length > 0) return m;
+            const r = getBotReply("default");
+            setLastWa(r.waPrefill);
+            return [{ role: "bot", text: r.text }];
+          });
+        }}
         aria-expanded={open}
         aria-label={open ? "Chiudi assistente" : "Apri assistente energetico"}
       >

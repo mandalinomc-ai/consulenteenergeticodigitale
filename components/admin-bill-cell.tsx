@@ -15,11 +15,13 @@ export function AdminBillCell({ storagePath }: { storagePath: string }) {
   const [open, setOpen] = useState(false);
   const [url, setUrl] = useState<string | null>(null);
 
+  function onOpenChange(next: boolean) {
+    setOpen(next);
+    if (!next) setUrl(null);
+  }
+
   useEffect(() => {
-    if (!open) {
-      setUrl(null);
-      return;
-    }
+    if (!open) return;
     let cancelled = false;
     void getSignedBillUrl(storagePath).then((u) => {
       if (!cancelled) setUrl(u);
@@ -32,7 +34,7 @@ export function AdminBillCell({ storagePath }: { storagePath: string }) {
   const isImage = /\.(jpg|jpeg|png|webp)$/i.test(storagePath);
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <Button type="button" variant="outline" size="sm" onClick={() => setOpen(true)}>
         <Eye className="mr-1 h-4 w-4" />
         Apri
